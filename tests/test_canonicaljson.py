@@ -14,11 +14,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import unittest
+from io import StringIO
 from math import inf, nan
 from unittest.mock import Mock
 
 from canonicaljson import (
     encode_canonical_json,
+    encode_canonical_json_str,
     encode_pretty_printed_json,
     iterencode_canonical_json,
     iterencode_pretty_printed_json,
@@ -63,6 +65,15 @@ class TestCanonicalJson(unittest.TestCase):
 
         # Iteratively encoding should work.
         self.assertEqual(list(iterencode_canonical_json({})), [b"{}"])
+
+    def test_encode_canonical_str(self) -> None:
+        data = {"z": "café\n", "a": ["汤", 2]}
+        stream = StringIO()
+        stream.write(encode_canonical_json_str(data))
+
+        text = stream.getvalue()
+        self.assertEqual(text, '{"a":["汤",2],"z":"café\\n"}')
+        self.assertEqual(text.encode("utf-8"), encode_canonical_json(data))
 
     def test_ascii(self) -> None:
         """
@@ -154,6 +165,7 @@ class TestCanonicalJson(unittest.TestCase):
 
         result = encode_canonical_json(C())
         self.assertEqual(result, b'"I am a C instance"')
+        self.assertEqual(encode_canonical_json_str(C()), '"I am a C instance"')
 
     def test_cannot_register_preserialisation_callback_for_object(self) -> None:
         with self.assertRaises(Exception):

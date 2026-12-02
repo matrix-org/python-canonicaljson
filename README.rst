@@ -38,6 +38,14 @@ To encode an object into the canonicaljson:
     import canonicaljson
     assert canonicaljson.encode_canonical_json({}) == b'{}'
 
+Use ``encode_canonical_json_str`` to get a Python string without encoding it
+as UTF-8. Input strings must be valid Unicode, since this skips the UTF-8
+encoding step that would reject lone surrogates.
+
+.. code:: python
+
+    assert canonicaljson.encode_canonical_json_str({}) == '{}'
+
 There's also an iterator version:
 
 .. code:: python
