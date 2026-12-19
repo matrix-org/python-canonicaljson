@@ -84,6 +84,11 @@ def encode_canonical_json(data: object) -> bytes:
     return s.encode("utf-8")
 
 
+def encode_canonical_json_str(data: object) -> str:
+    """Encodes `data` as canonical JSON text with lexicographically sorted keys."""
+    return _canonical_encoder.encode(data)
+
+
 def iterencode_canonical_json(data: object) -> Generator[bytes, None, None]:
     """Iteratively encodes the given `data` as a UTF-8 canonical JSON bytestring.
 
